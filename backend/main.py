@@ -1,120 +1,72 @@
+"""
+Smart Travel backend scaffold.
+
+Routing and maps run on-device in the iOS app via MapKit.
+This FastAPI service is a placeholder for future user accounts and route history.
+It is not used by the iOS client today.
+"""
+
 from fastapi import FastAPI, HTTPException
-from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, field_validator
-from dotenv import load_dotenv
+from pydantic import BaseModel, Field
+from typing import Optional
 import os
-import requests
-from typing import Literal
 
-load_dotenv()
-app = FastAPI()
-
-# Security: Restrict CORS to specific origins
-# Set ALLOWED_ORIGINS in .env (comma-separated list)
-allowed_origins = os.getenv("ALLOWED_ORIGINS", "http://localhost:5173").split(",")
-allowed_origins = [origin.strip() for origin in allowed_origins]
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=allowed_origins,
-    allow_credentials=True,
-    allow_methods=["GET", "POST"],
-    allow_headers=["Content-Type", "Authorization"],
+app = FastAPI(
+    title="Smart Travel API",
+    description="Scaffold for future user accounts and saved routes. Not used by the iOS app yet.",
+    version="0.1.0-scaffold",
 )
 
-class RouteRequest(BaseModel):
-    origin: str
-    destination: str
-    mode: Literal["driving", "walking", "bicycling", "transit"] = "driving"
 
-    @field_validator('origin', 'destination')
-    @classmethod
-    def validate_location(cls, v: str) -> str:
-        if not v or len(v.strip()) == 0:
-            raise ValueError("Location cannot be empty")
-        if len(v) > 500:
-            raise ValueError("Location string too long")
-        return v.strip()
+class CreateUserRequest(BaseModel):
+    display_name: str = Field(..., min_length=1, max_length=100)
+
+
+class SaveRouteRequest(BaseModel):
+    user_id: str = Field(..., min_length=1, max_length=100)
+    origin: str = Field(..., min_length=1, max_length=500)
+    destination: str = Field(..., min_length=1, max_length=500)
+    mode: str = Field(..., pattern="^(driving|walking|transit)$")
+    distance_meters: float = Field(..., gt=0)
+    duration_seconds: float = Field(..., gt=0)
+
 
 @app.get("/")
 def root():
-    return {"message": "Smart Travel Recommender is running"}
-
-@app.post("/api/calculate-route")
-def calculate_route(request: RouteRequest):
-    """
-    Calculate route between origin and destination using Google Maps Directions API.
-
-    Security: API key is kept server-side and never exposed to clients.
-    """
-    api_key = os.getenv("GOOGLE_MAPS_API_KEY")
-    if not api_key:
-        raise HTTPException(status_code=500, detail="Server configuration error: API key missing")
-
-    url = "https://maps.googleapis.com/maps/api/directions/json"
-    params = {
-        "origin": request.origin,
-        "destination": request.destination,
-        "mode": request.mode,
-        "key": api_key
+    return {
+        "message": "Smart Travel API scaffold is running",
+        "status": "scaffold",
+        "note": "User DB and route tracking are not implemented yet. The iOS app uses MapKit on-device.",
     }
 
-    try:
-        # Set timeout to prevent hanging requests
-        res = requests.get(url, params=params, timeout=10)
-        res.raise_for_status()
-        data = res.json()
-    except requests.exceptions.Timeout:
-        raise HTTPException(status_code=504, detail="Request to Google Maps API timed out")
-    except requests.exceptions.RequestException as e:
-        raise HTTPException(status_code=502, detail=f"Failed to connect to Google Maps API: {str(e)}")
-    except ValueError as e:
-        raise HTTPException(status_code=502, detail="Invalid response from Google Maps API")
 
-    # Handle Google Maps API error responses
-    status = data.get("status")
-    if status != "OK":
-        error_messages = {
-            "ZERO_RESULTS": "No route found between the specified locations",
-            "NOT_FOUND": "One or both locations could not be found",
-            "INVALID_REQUEST": "Invalid request parameters",
-            "OVER_QUERY_LIMIT": "API quota exceeded. Please try again later",
-            "REQUEST_DENIED": "Request was denied by Google Maps API",
-            "UNKNOWN_ERROR": "Server error from Google Maps. Please try again"
-        }
-        error_msg = error_messages.get(status, f"Route calculation failed: {status}")
-        raise HTTPException(status_code=400, detail=error_msg)
+@app.post("/api/users", status_code=501)
+def create_user(request: CreateUserRequest):
+    """TODO: Persist user accounts when a database is wired up."""
+    raise HTTPException(
+        status_code=501,
+        detail="User accounts are not implemented yet.",
+    )
 
-    # Validate response structure to prevent crashes
-    try:
-        if not data.get("routes") or len(data["routes"]) == 0:
-            raise HTTPException(status_code=404, detail="No route found")
 
-        route = data["routes"][0]
-        if not route.get("legs") or len(route["legs"]) == 0:
-            raise HTTPException(status_code=404, detail="Invalid route data received")
+@app.post("/api/routes", status_code=501)
+def save_route(request: SaveRouteRequest):
+    """TODO: Persist saved routes / trip history when a database is wired up."""
+    raise HTTPException(
+        status_code=501,
+        detail="Route tracking is not implemented yet.",
+    )
 
-        leg = route["legs"][0]
 
-        # Validate all required fields exist
-        required_fields = ["start_address", "end_address", "distance", "duration"]
-        for field in required_fields:
-            if field not in leg:
-                raise HTTPException(status_code=502, detail=f"Incomplete route data: missing {field}")
+@app.get("/api/routes/{user_id}", status_code=501)
+def list_routes(user_id: str):
+    """TODO: Return saved routes for a user when a database is wired up."""
+    raise HTTPException(
+        status_code=501,
+        detail="Route history is not implemented yet.",
+    )
 
-        if "overview_polyline" not in route or "points" not in route["overview_polyline"]:
-            raise HTTPException(status_code=502, detail="Route polyline data missing")
 
-        # Build validated response
-        route_info = {
-            "origin": leg["start_address"],
-            "destination": leg["end_address"],
-            "mode": request.mode,
-            "distance": leg["distance"]["text"],
-            "duration": leg["duration"]["text"],
-            "polyline": route["overview_polyline"]["points"]
-        }
-        return route_info
-
-    except (KeyError, IndexError, TypeError) as e:
-        raise HTTPException(status_code=502, detail=f"Invalid response structure from Google Maps API: {str(e)}")
+# Reserved for future configuration (do not put secrets in source).
+# DATABASE_URL will be read from the environment when persistence is added.
+_ = os.getenv("DATABASE_URL")

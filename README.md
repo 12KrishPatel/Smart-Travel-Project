@@ -1,362 +1,133 @@
 # Smart Travel Recommender
 
-A full-stack web application that helps users plan eco-friendly travel routes by visualizing routes on an interactive map and calculating CO₂ emissions savings when choosing greener transportation modes over driving.
+Native **iOS** app for eco-friendly trip planning: Apple Maps routes, vehicle-specific EPA CO₂ rates, and on-device trip history.
+
+> The former React web frontend still exists under `frontend/` until you confirm deletion. The product client is the Xcode app in `SmartTravel/`.
 
 ---
 
-## 🌟 Features
+## Features
 
-### Interactive Route Planning
-- **Google Places Autocomplete**: Smart address search with autocomplete suggestions for origin and destination
-- **Multi-Mode Travel Options**: Choose between driving, walking, bicycling, or public transit
-- **Real-Time Route Visualization**: Interactive map powered by React-Leaflet and OpenStreetMap tiles
-- **Route Details**: Displays distance, duration, and visual route path on the map
-- **Auto-Location**: Automatically detects and centers on your current location (with permission)
+### Route Planner
+- Address autocomplete via `MKLocalSearchCompleter` (no API key)
+- Modes: **Driving**, **Walking**, **Transit**
+- Route overlay on Apple Maps (`MKDirections` + SwiftUI `Map`)
+- Optional **confirm-to-log** sheet after a route (never silent)
 
-### CO₂ Savings Calculator
-- **Emission Comparison**: Compare CO₂ emissions across different transportation modes
-- **Savings Visualization**: See how much carbon you save (or waste) by choosing different modes
-- **Real-Time Calculations**: Instant calculations based on route distance and selected mode
-- **Emission Rates**: Uses industry-standard CO₂ emission rates (grams per kilometer)
+### Garage (vehicles)
+- Add US-market vehicles via cascading Year → Make → Model → Trim (FuelEconomy.gov)
+- Optional VIN entry / barcode scan (NHTSA vPIC) to pre-fill year/make/model
+- Multiple vehicles; one **active** for default trip logging
+- EPA-tested vs estimated-factor confidence for model year &lt; 2013
 
-### User Experience
-- **Smooth Animations**: Page transitions powered by Framer Motion
-- **Responsive Design**: Clean, modern UI that works on various screen sizes
-- **Intuitive Navigation**: Easy-to-use navbar for switching between map and savings pages
+### CO₂ Savings & trip tracking
+- Driving with a selected vehicle uses that car’s EPA `co2TailpipeGpm` (or EV grid estimate)
+- Driving without a vehicle falls back to **192 g/km**
+- Transit **105 g/km**, walking **0**
+- EVs: labeled **estimated grid emissions** at **348 g CO₂/kWh** (EPA eGRID 2023 U.S. average)
+- Local trip history + cumulative dashboard (Swift Charts) — **not synced** to the backend yet
 
----
-
-## 🛠️ Tech Stack
-
-### Frontend
-- **React 19** - Modern UI library
-- **Vite** - Fast build tool and dev server
-- **React Router DOM** - Client-side routing
-- **React-Leaflet** - Interactive map components
-- **Framer Motion** - Smooth animations and transitions
-- **Axios** - HTTP client for API requests
-- **Polyline** - Decode Google Maps polyline data
-- **Google Maps Places API** - Address autocomplete
-
-### Backend
-- **FastAPI** - Modern Python web framework
-- **Python-Dotenv** - Environment variable management
-- **Requests** - HTTP library for Google Maps API calls
-- **Pydantic** - Data validation
-
-### APIs & Services
-- **Google Maps Directions API** - Route calculation and directions
-- **Google Maps Places API** - Address autocomplete
-- **OpenStreetMap** - Map tile provider
+### Notes
+- Vehicle data is **US-only** (FuelEconomy.gov + NHTSA vPIC). Non-US VINs get a clear manual-entry fallback.
+- Transit coverage depends on Apple Maps data.
+- Location permission centers the map (Madison, WI fallback if denied).
 
 ---
 
-## 📁 Project Structure
+## Tech Stack
+
+| Layer | Technology |
+|-------|------------|
+| Client | SwiftUI, iOS 17+, MVVM, async/await |
+| Persistence | SwiftData (local-only) |
+| Maps / routing / search | MapKit |
+| Vehicle CO₂ | FuelEconomy.gov Web Services (no key) |
+| VIN decode | NHTSA vPIC (no key) |
+| Charts | Swift Charts |
+| Backend (scaffold) | FastAPI stubs — not used by the app yet |
+
+---
+
+## Project Structure
 
 ```
 Smart-Travel-Project/
-├── backend/
-│   ├── main.py              # FastAPI backend server
-│   └── venv/                # Python virtual environment
-├── frontend/
-│   ├── src/
-│   │   ├── App.jsx          # Main app component with routing
-│   │   ├── components/
-│   │   │   ├── Navbar.jsx   # Navigation component
-│   │   │   └── Navbar.css
-│   │   └── pages/
-│   │       ├── MapPage.jsx  # Route planning and map visualization
-│   │       └── SavingsPage.jsx  # CO₂ savings calculator
-│   ├── package.json
-│   └── vite.config.js
-└── README.md
+├── SmartTravel/
+│   ├── SmartTravel.xcodeproj
+│   ├── project.yml
+│   ├── SmartTravel/          # App, Features, Models, Services
+│   ├── SmartTravelTests/
+│   └── SmartTravelUITests/
+├── backend/                  # FastAPI scaffold
+├── frontend/                 # Legacy web (pending deletion)
+├── README.md
+├── SECURITY.md
+└── .gitignore
 ```
 
 ---
 
-## 🚀 Getting Started
+## Getting Started (iOS)
 
 ### Prerequisites
+- macOS with **Xcode 16+** (iOS 17 SDK)
+- iOS Simulator (e.g. iPhone 17)
 
-- **Node.js** (v18 or higher) and npm
-- **Python** (v3.8 or higher)
-- **Google Maps API Key** with the following APIs enabled:
-  - Directions API
-  - Places API
-  - Maps JavaScript API
+### Open & run
+1. Open `SmartTravel/SmartTravel.xcodeproj` in Xcode.
+2. Select an iOS Simulator destination.
+3. Press **Run** (⌘R).
 
-### Installation
+Allow location (and camera if scanning a VIN).
 
-1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd Smart-Travel-Project
-   ```
+### Regenerate the Xcode project (optional)
 
-2. **Backend Setup**
-   ```bash
-   cd backend
-   python -m venv venv
-   source venv/bin/activate  # On Windows: venv\Scripts\activate
-   pip install fastapi uvicorn python-dotenv requests pydantic
-   ```
-
-3. **Frontend Setup**
-   ```bash
-   cd ../frontend
-   npm install
-   ```
-
-### Environment Variables
-
-1. **Backend** - Copy `.env.example` to `.env` in the `backend/` directory and fill in your values:
-   ```env
-   GOOGLE_MAPS_API_KEY=your_google_maps_api_key_here
-   ALLOWED_ORIGINS=http://localhost:5173
-   ```
-
-2. **Frontend** - Copy `.env.example` to `.env` in the `frontend/` directory and fill in your values:
-   ```env
-   VITE_GOOGLE_MAPS_API_KEY=your_google_maps_api_key_here
-   VITE_API_URL=http://localhost:8000
-   ```
-
-**Note**: Both `.env.example` files are provided in the repository as templates.
-
-### Running the Application
-
-1. **Start the Backend Server**
-   ```bash
-   cd backend
-   source venv/bin/activate  # On Windows: venv\Scripts\activate
-   uvicorn main:app --reload
-   ```
-   The backend will run on `http://localhost:8000`
-
-2. **Start the Frontend Development Server**
-   ```bash
-   cd frontend
-   npm run dev
-   ```
-   The frontend will run on `http://localhost:5173` (or another port if 5173 is busy)
-
-3. **Open your browser**
-   Navigate to the frontend URL (typically `http://localhost:5173`)
-
----
-
-## 📡 API Endpoints
-
-### Backend API
-
-- **GET** `/` - Health check endpoint
-  - Returns: `{"message": "Smart Travel Recommender is running"}`
-
-- **POST** `/api/calculate-route` - Calculate route between two points
-  - Request Body:
-    ```json
-    {
-      "origin": "Madison, WI",
-      "destination": "Milwaukee, WI",
-      "mode": "driving"  // Options: "driving", "walking", "bicycling", "transit"
-    }
-    ```
-  - Response:
-    ```json
-    {
-      "origin": "Madison, WI, USA",
-      "destination": "Milwaukee, WI, USA",
-      "mode": "driving",
-      "distance": "79.4 mi",
-      "duration": "1 hour 15 mins",
-      "polyline": "encoded_polyline_string"
-    }
-    ```
-
-- **GET** `/api/maps-key` - Get Google Maps API URL (for reference)
-  - Returns: `{"url": "https://maps.googleapis.com/maps/api/js?key=..."}`
-
----
-
-## 🎯 How It Works
-
-### Route Planning Flow
-
-1. **User Input**: User enters origin and destination using Google Places autocomplete
-2. **Mode Selection**: User selects transportation mode (driving, walking, bicycling, transit)
-3. **Route Calculation**: Frontend sends request to FastAPI backend
-4. **API Integration**: Backend calls Google Maps Directions API
-5. **Route Visualization**: Decoded polyline is displayed on React-Leaflet map
-6. **Route Details**: Distance and duration are shown in a summary card
-
-### CO₂ Savings Calculation
-
-1. **Distance Input**: Distance from route calculation (or manual entry)
-2. **Mode Selection**: User selects their chosen transportation mode
-3. **Emission Calculation**: 
-   - Driving: 192 g CO₂/km
-   - Transit: 105 g CO₂/km
-   - Bicycling: 0 g CO₂/km
-   - Walking: 0 g CO₂/km
-4. **Comparison**: Calculates CO₂ waste compared to other modes
-5. **Results Display**: Shows how much CO₂ is wasted compared to each alternative mode
-
----
-
-## 🔧 Development
-
-### Building for Production
-
-**Frontend:**
 ```bash
-cd frontend
-npm run build
+cd SmartTravel
+xcodegen generate
 ```
-The production build will be in `frontend/dist/`
 
-**Backend:**
-The FastAPI backend can be deployed using:
-- Uvicorn (production): `uvicorn main:app --host 0.0.0.0 --port 8000`
-- Docker
-- Cloud platforms (Render, Railway, Heroku, etc.)
+### Tests
 
-### Environment-Specific Configuration
-
-For production, update `VITE_API_URL` in the frontend `.env` to point to your deployed backend URL.
-
----
-
-## 🎨 Features in Detail
-
-### Map Page
-- Interactive map with OpenStreetMap tiles
-- Google Places autocomplete for address input
-- Real-time route visualization with polyline
-- Auto-fit map bounds to show entire route
-- Current location marker
-- Route summary card with distance, duration, and link to savings page
-
-### Savings Page
-- CO₂ emission comparison across all transportation modes
-- Manual distance input option
-- Transportation mode selector
-- Visual comparison of CO₂ waste for each alternative mode
+```bash
+cd SmartTravel
+xcodebuild test \
+  -scheme SmartTravel \
+  -destination 'platform=iOS Simulator,name=iPhone 17' \
+  -only-testing:SmartTravelTests
+```
 
 ---
 
-## 🔐 Security Best Practices
+## Emissions math
 
-### ✅ Implemented Security Features
-
-1. **CORS Protection**
-   - Backend now restricts CORS to specific origins configured via `ALLOWED_ORIGINS` environment variable
-   - Default: `http://localhost:5173` (development)
-   - Production: Set to your actual frontend domain(s)
-
-2. **API Key Protection**
-   - Backend API key is never exposed to clients
-   - Route calculations are performed server-side only
-   - Removed `/api/maps-key` endpoint that previously exposed the key
-
-3. **Input Validation**
-   - Backend validates all route requests with Pydantic models
-   - Location strings are validated for length and content
-   - Transportation mode is restricted to valid options only
-   - Frontend validates inputs before sending to backend
-
-4. **Error Handling**
-   - Comprehensive error handling prevents crashes
-   - User-friendly error messages (no sensitive info leaked)
-   - Request timeouts prevent hanging connections (15 seconds)
-   - Proper HTTP status codes for different error types
-
-5. **Environment Variables**
-   - All sensitive data stored in `.env` files
-   - `.env.example` templates provided
-   - `.gitignore` configured to prevent committing secrets
-
-### 🔒 Additional Security Setup Required
-
-**Configure Google Cloud Console API Key Restrictions:**
-
-1. **Backend API Key** (used server-side):
-   - Go to [Google Cloud Console](https://console.cloud.google.com/google/maps-apis/credentials)
-   - Edit your backend API key
-   - Under "Application restrictions": Select "IP addresses"
-   - Add your server's IP address(es)
-   - Under "API restrictions": Select "Restrict key" and enable only:
-     - Directions API
-     - Geocoding API (if needed)
-
-2. **Frontend API Key** (used for Places Autocomplete):
-   - Create a separate API key for frontend use
-   - Under "Application restrictions": Select "HTTP referrers (web sites)"
-   - Add your domain(s):
-     - `localhost:5173/*` (development)
-     - `yourdomain.com/*` (production)
-   - Under "API restrictions": Select "Restrict key" and enable only:
-     - Places API
-     - Maps JavaScript API
-
-3. **Set API Quotas** (recommended):
-   - Set daily quotas to prevent unexpected charges
-   - Monitor usage in Google Cloud Console
-
-### 🚨 Production Deployment Checklist
-
-Before deploying to production:
-
-- [ ] Update `ALLOWED_ORIGINS` in backend `.env` to your frontend domain(s)
-- [ ] Update `VITE_API_URL` in frontend `.env` to your backend URL
-- [ ] Configure API key restrictions in Google Cloud Console
-- [ ] Enable HTTPS for both frontend and backend
-- [ ] Review and set API quotas
-- [ ] Remove or disable console.log statements
-- [ ] Set up monitoring/logging (e.g., Sentry)
-- [ ] Configure rate limiting if needed
-- [ ] Test all error scenarios
-- [ ] Review CORS settings are production-ready
+- MapKit distance is meters.
+- ICE/hybrid with vehicle: `miles × co2TailpipeGpm`
+- EV with efficiency data: `(kWhPer100Miles / 100) × miles × 348 g/kWh`
+- No vehicle: `km × 192` for driving
 
 ---
 
-## 🚧 Future Enhancements
+## Backend scaffold (optional / future)
 
-Potential improvements and features:
-- User authentication and saved routes
-- Route history and favorites
-- Multiple route options comparison
-- Real-time traffic data integration
-- Cost comparison (fuel, transit fares)
-- Export route data (GPX, KML)
-- Mobile app version
-- Offline map support
-- Route sharing functionality
+The iOS app does **not** call the backend for routing or trips. Trip history is local SwiftData. Account sync is a future decision.
 
----
-
-## 📝 License
-
-This project is open source and available for educational purposes.
+```bash
+cd backend
+python -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+uvicorn main:app --reload --port 8000
+```
 
 ---
 
-## 👤 Author
+## Security
 
-**Krish Patel**  
-University of Wisconsin–Madison  
-B.S. Computer Science & Data Science  
-LinkedIn: [linkedin.com/in/12krishpatel](https://linkedin.com/in/12krishpatel)
+See [SECURITY.md](SECURITY.md).
 
 ---
 
-## 🙏 Acknowledgments
+## License / Author
 
-- Google Maps Platform for routing and geocoding APIs
-- OpenStreetMap for map tiles
-- React and FastAPI communities for excellent documentation
-
----
-
-## 📞 Support
-
-For issues, questions, or contributions, please open an issue on the repository or contact the author.
+Maintained by [Krish Patel](https://linkedin.com/in/12krishpatel).

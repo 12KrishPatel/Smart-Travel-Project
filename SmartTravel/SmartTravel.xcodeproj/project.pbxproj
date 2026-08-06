@@ -1,0 +1,712 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		07DA953DB82B376FBC4431E1 /* GarageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F316400252BBA902DFE3894 /* GarageView.swift */; };
+		11D252EBD09C88506FCA3706 /* MapKitRoutingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2CDB2B83EFD5E945F3CDFFA /* MapKitRoutingService.swift */; };
+		12BC1C53CAB11F6BA8D835AE /* EmissionsCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28C3F3DFD0AAF7BF6784D748 /* EmissionsCalculator.swift */; };
+		1381EA9F8036B8B8454241FB /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 083DC7B1653810BDEF927486 /* RootTabView.swift */; };
+		18C8D4AEA7C8C668FFE85BF2 /* RoutingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5B1E8428F6443C538AEEAD3 /* RoutingService.swift */; };
+		2469535B362E02F1E7DC6FA1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9739E534F86DB01150B460D3 /* Assets.xcassets */; };
+		32F7F6906DD7A0EB134124A8 /* SavingsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2FD6CD80D735799EE5D2076 /* SavingsViewModel.swift */; };
+		3F4A7C45F0BEBBDFF3F401A4 /* TransportMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5AB96BECC73B4EBF53BA24A /* TransportMode.swift */; };
+		48A072E04D0F5979F9D485BA /* Vehicle.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8281421A48E6CD58A094AF4 /* Vehicle.swift */; };
+		518E8F2484F378E6FB3D9477 /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01A8A05DE185F2E6E5BEA8F2 /* APIClient.swift */; };
+		5C2C1873C16D77C281E43D36 /* EVEmissionsEstimator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25650D2B118BDCC769188198 /* EVEmissionsEstimator.swift */; };
+		6E67E7A3F4BC28EB0E6D76B4 /* VehicleViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AE7BA22F8A9C678FF45D9E3 /* VehicleViewModel.swift */; };
+		6F7E3EFF4F85F479927ACF34 /* VINValidatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 657086970FBEAAEB08CA31C6 /* VINValidatorTests.swift */; };
+		7049416C15186FCE50121264 /* RoutePlannerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8EF282FDF0429F09467D5A1 /* RoutePlannerViewModel.swift */; };
+		7E4BE71BA0985FCF27FF4B73 /* EmissionsSummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7938CBE0702097E18B1D4301 /* EmissionsSummaryView.swift */; };
+		7EA59B676948A8330EB0722A /* VehicleSelectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9994FA9B50672576BE7C251C /* VehicleSelectionView.swift */; };
+		884B131934BEC10BE1BAC3F5 /* SmartTravelApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0EF37146D30E978D68375F2 /* SmartTravelApp.swift */; };
+		89353DAD9B1E908596E605CD /* LogTripView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A68C22BA1878D2C477397210 /* LogTripView.swift */; };
+		945C2FE3D5255C8B80AFBDC7 /* FuelEconomyClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A32AA79DE32AFDFB43B4F22 /* FuelEconomyClient.swift */; };
+		A7894465C65E927FE7A29A62 /* RouteResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1EC6A3A5D06ED1C8E9525C0 /* RouteResult.swift */; };
+		A79C8B2924D85C1204EED4D6 /* VPICClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2537B98B1F9A568A525CC7BC /* VPICClient.swift */; };
+		A7A33DCE1736108AB07F772F /* PlaceSearchService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13E216F16A058E17ED4A82A6 /* PlaceSearchService.swift */; };
+		AE8423AFFF28F617345A91F8 /* SavingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DAAB35D7D1C6302ED7AA5F0 /* SavingsView.swift */; };
+		B01E742BC04D74EBF1B1146F /* EmissionsCalculatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C6EC0F0B08FBB8803E1FCF0 /* EmissionsCalculatorTests.swift */; };
+		B283CB165AC38ACEAE013E1B /* TripHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A678F3379910357673A80776 /* TripHistoryView.swift */; };
+		C62EC1DD7562197F2CFE7F17 /* LocationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5942C8D3FAAB01D1B9C90319 /* LocationService.swift */; };
+		CCFB4F4DC46E0428BC15CB28 /* RoutePlannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FBA7D8F077AF7E2C5CC284C /* RoutePlannerView.swift */; };
+		CF37ADBDEDE4FA7ACE8DF3D6 /* VINValidator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 964D2BBDC2782D6EEFAFD197 /* VINValidator.swift */; };
+		DF9B59A61384B1EACFB43982 /* VehicleEmissionsProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 668F4E9F4CE683855977884D /* VehicleEmissionsProfile.swift */; };
+		EA36381CBA0F29C53BD3D006 /* Trip.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFD4ABED7A1F7D5B0FA80357 /* Trip.swift */; };
+		FD2C31DE4547C74F31206F01 /* SmartTravelUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97D01463AF40199F95865A36 /* SmartTravelUITests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		077BFE484C79076827D330F4 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6F409BD593CAED0389847665 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CE74D078F9642727788ACF0F;
+			remoteInfo = SmartTravel;
+		};
+		4EBD785D8D958B4494E14C06 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6F409BD593CAED0389847665 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CE74D078F9642727788ACF0F;
+			remoteInfo = SmartTravel;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		01A8A05DE185F2E6E5BEA8F2 /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
+		083DC7B1653810BDEF927486 /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootTabView.swift; sourceTree = "<group>"; };
+		13E216F16A058E17ED4A82A6 /* PlaceSearchService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaceSearchService.swift; sourceTree = "<group>"; };
+		2537B98B1F9A568A525CC7BC /* VPICClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VPICClient.swift; sourceTree = "<group>"; };
+		25650D2B118BDCC769188198 /* EVEmissionsEstimator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EVEmissionsEstimator.swift; sourceTree = "<group>"; };
+		28C3F3DFD0AAF7BF6784D748 /* EmissionsCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmissionsCalculator.swift; sourceTree = "<group>"; };
+		2F316400252BBA902DFE3894 /* GarageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarageView.swift; sourceTree = "<group>"; };
+		5942C8D3FAAB01D1B9C90319 /* LocationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationService.swift; sourceTree = "<group>"; };
+		5A32AA79DE32AFDFB43B4F22 /* FuelEconomyClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FuelEconomyClient.swift; sourceTree = "<group>"; };
+		5AE7BA22F8A9C678FF45D9E3 /* VehicleViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleViewModel.swift; sourceTree = "<group>"; };
+		5B98B746FB6640AAC6C6A79C /* SmartTravelTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = SmartTravelTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		657086970FBEAAEB08CA31C6 /* VINValidatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VINValidatorTests.swift; sourceTree = "<group>"; };
+		668F4E9F4CE683855977884D /* VehicleEmissionsProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleEmissionsProfile.swift; sourceTree = "<group>"; };
+		7938CBE0702097E18B1D4301 /* EmissionsSummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmissionsSummaryView.swift; sourceTree = "<group>"; };
+		7DAAB35D7D1C6302ED7AA5F0 /* SavingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavingsView.swift; sourceTree = "<group>"; };
+		7FBA7D8F077AF7E2C5CC284C /* RoutePlannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoutePlannerView.swift; sourceTree = "<group>"; };
+		964D2BBDC2782D6EEFAFD197 /* VINValidator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VINValidator.swift; sourceTree = "<group>"; };
+		9739E534F86DB01150B460D3 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		97D01463AF40199F95865A36 /* SmartTravelUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartTravelUITests.swift; sourceTree = "<group>"; };
+		9994FA9B50672576BE7C251C /* VehicleSelectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleSelectionView.swift; sourceTree = "<group>"; };
+		9C6EC0F0B08FBB8803E1FCF0 /* EmissionsCalculatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmissionsCalculatorTests.swift; sourceTree = "<group>"; };
+		9FD35398B7A781A324DA77E6 /* SmartTravelUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = SmartTravelUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A5AB96BECC73B4EBF53BA24A /* TransportMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransportMode.swift; sourceTree = "<group>"; };
+		A5B1E8428F6443C538AEEAD3 /* RoutingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoutingService.swift; sourceTree = "<group>"; };
+		A678F3379910357673A80776 /* TripHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripHistoryView.swift; sourceTree = "<group>"; };
+		A68C22BA1878D2C477397210 /* LogTripView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogTripView.swift; sourceTree = "<group>"; };
+		A8EF282FDF0429F09467D5A1 /* RoutePlannerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoutePlannerViewModel.swift; sourceTree = "<group>"; };
+		B0EF37146D30E978D68375F2 /* SmartTravelApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartTravelApp.swift; sourceTree = "<group>"; };
+		B2CDB2B83EFD5E945F3CDFFA /* MapKitRoutingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapKitRoutingService.swift; sourceTree = "<group>"; };
+		B4634F9F7A0B4DA21E519FD1 /* SmartTravel.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SmartTravel.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BFD4ABED7A1F7D5B0FA80357 /* Trip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Trip.swift; sourceTree = "<group>"; };
+		C1EC6A3A5D06ED1C8E9525C0 /* RouteResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouteResult.swift; sourceTree = "<group>"; };
+		D2FD6CD80D735799EE5D2076 /* SavingsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavingsViewModel.swift; sourceTree = "<group>"; };
+		E8281421A48E6CD58A094AF4 /* Vehicle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Vehicle.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		13796E385F111039CFC0A115 /* SmartTravel */ = {
+			isa = PBXGroup;
+			children = (
+				48FE8441B3D0C9B17FAD469C /* App */,
+				60FA852D86FCDC6DBBA74847 /* Features */,
+				EEA83FA8B32603094AE124BD /* Models */,
+				7C42DADEBF41BC848C3F7F03 /* Resources */,
+				42AC7E71A112F7FE56963ED9 /* Services */,
+			);
+			path = SmartTravel;
+			sourceTree = "<group>";
+		};
+		339E2D676794567EC359F812 /* Trips */ = {
+			isa = PBXGroup;
+			children = (
+				7938CBE0702097E18B1D4301 /* EmissionsSummaryView.swift */,
+				A68C22BA1878D2C477397210 /* LogTripView.swift */,
+				A678F3379910357673A80776 /* TripHistoryView.swift */,
+			);
+			path = Trips;
+			sourceTree = "<group>";
+		};
+		38A47499CFDA81C1E9B6FDE9 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B4634F9F7A0B4DA21E519FD1 /* SmartTravel.app */,
+				5B98B746FB6640AAC6C6A79C /* SmartTravelTests.xctest */,
+				9FD35398B7A781A324DA77E6 /* SmartTravelUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		42AC7E71A112F7FE56963ED9 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				01A8A05DE185F2E6E5BEA8F2 /* APIClient.swift */,
+				5942C8D3FAAB01D1B9C90319 /* LocationService.swift */,
+				B2CDB2B83EFD5E945F3CDFFA /* MapKitRoutingService.swift */,
+				13E216F16A058E17ED4A82A6 /* PlaceSearchService.swift */,
+				A5B1E8428F6443C538AEEAD3 /* RoutingService.swift */,
+				7A97E0C40DA9C267EACCFD13 /* Networking */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		48FE8441B3D0C9B17FAD469C /* App */ = {
+			isa = PBXGroup;
+			children = (
+				083DC7B1653810BDEF927486 /* RootTabView.swift */,
+				B0EF37146D30E978D68375F2 /* SmartTravelApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		60FA852D86FCDC6DBBA74847 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				EC077E2365D695B56296C72A /* RoutePlanner */,
+				AE379C9811E8D51CD61A7A75 /* Savings */,
+				339E2D676794567EC359F812 /* Trips */,
+				FF59D096FC0CC25F290F5037 /* Vehicles */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		64B3768E65D6298A8356468C /* SmartTravelUITests */ = {
+			isa = PBXGroup;
+			children = (
+				97D01463AF40199F95865A36 /* SmartTravelUITests.swift */,
+			);
+			path = SmartTravelUITests;
+			sourceTree = "<group>";
+		};
+		76ABD7B74136D9B68283497E = {
+			isa = PBXGroup;
+			children = (
+				13796E385F111039CFC0A115 /* SmartTravel */,
+				7B359D93C45C73797F653FEB /* SmartTravelTests */,
+				64B3768E65D6298A8356468C /* SmartTravelUITests */,
+				38A47499CFDA81C1E9B6FDE9 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		7A97E0C40DA9C267EACCFD13 /* Networking */ = {
+			isa = PBXGroup;
+			children = (
+				5A32AA79DE32AFDFB43B4F22 /* FuelEconomyClient.swift */,
+				964D2BBDC2782D6EEFAFD197 /* VINValidator.swift */,
+				2537B98B1F9A568A525CC7BC /* VPICClient.swift */,
+			);
+			path = Networking;
+			sourceTree = "<group>";
+		};
+		7B359D93C45C73797F653FEB /* SmartTravelTests */ = {
+			isa = PBXGroup;
+			children = (
+				9C6EC0F0B08FBB8803E1FCF0 /* EmissionsCalculatorTests.swift */,
+				657086970FBEAAEB08CA31C6 /* VINValidatorTests.swift */,
+			);
+			path = SmartTravelTests;
+			sourceTree = "<group>";
+		};
+		7C42DADEBF41BC848C3F7F03 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				9739E534F86DB01150B460D3 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		AE379C9811E8D51CD61A7A75 /* Savings */ = {
+			isa = PBXGroup;
+			children = (
+				7DAAB35D7D1C6302ED7AA5F0 /* SavingsView.swift */,
+				D2FD6CD80D735799EE5D2076 /* SavingsViewModel.swift */,
+			);
+			path = Savings;
+			sourceTree = "<group>";
+		};
+		EC077E2365D695B56296C72A /* RoutePlanner */ = {
+			isa = PBXGroup;
+			children = (
+				7FBA7D8F077AF7E2C5CC284C /* RoutePlannerView.swift */,
+				A8EF282FDF0429F09467D5A1 /* RoutePlannerViewModel.swift */,
+			);
+			path = RoutePlanner;
+			sourceTree = "<group>";
+		};
+		EEA83FA8B32603094AE124BD /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				28C3F3DFD0AAF7BF6784D748 /* EmissionsCalculator.swift */,
+				25650D2B118BDCC769188198 /* EVEmissionsEstimator.swift */,
+				C1EC6A3A5D06ED1C8E9525C0 /* RouteResult.swift */,
+				A5AB96BECC73B4EBF53BA24A /* TransportMode.swift */,
+				BFD4ABED7A1F7D5B0FA80357 /* Trip.swift */,
+				E8281421A48E6CD58A094AF4 /* Vehicle.swift */,
+				668F4E9F4CE683855977884D /* VehicleEmissionsProfile.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		FF59D096FC0CC25F290F5037 /* Vehicles */ = {
+			isa = PBXGroup;
+			children = (
+				2F316400252BBA902DFE3894 /* GarageView.swift */,
+				9994FA9B50672576BE7C251C /* VehicleSelectionView.swift */,
+				5AE7BA22F8A9C678FF45D9E3 /* VehicleViewModel.swift */,
+			);
+			path = Vehicles;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		36D1EC8351755871E22D02DA /* SmartTravelUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 19997C6ECA607548E525F7A4 /* Build configuration list for PBXNativeTarget "SmartTravelUITests" */;
+			buildPhases = (
+				0CB570959E93118A627C69D8 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				8A9E997E07036F3B9842ED6E /* PBXTargetDependency */,
+			);
+			name = SmartTravelUITests;
+			packageProductDependencies = (
+			);
+			productName = SmartTravelUITests;
+			productReference = 9FD35398B7A781A324DA77E6 /* SmartTravelUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		CE74D078F9642727788ACF0F /* SmartTravel */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CEFA6A7E630D8D6D18FCFE13 /* Build configuration list for PBXNativeTarget "SmartTravel" */;
+			buildPhases = (
+				F70278282E281101F26E1D54 /* Sources */,
+				F983D6CD754CD1EE6AAA638F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SmartTravel;
+			packageProductDependencies = (
+			);
+			productName = SmartTravel;
+			productReference = B4634F9F7A0B4DA21E519FD1 /* SmartTravel.app */;
+			productType = "com.apple.product-type.application";
+		};
+		E408BB923893FDAC8DFB9B6C /* SmartTravelTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 936321CC0394F3250640772D /* Build configuration list for PBXNativeTarget "SmartTravelTests" */;
+			buildPhases = (
+				7AC74CD97D3EA916617DDAF6 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				26B9ACA31273691C7C3E3915 /* PBXTargetDependency */,
+			);
+			name = SmartTravelTests;
+			packageProductDependencies = (
+			);
+			productName = SmartTravelTests;
+			productReference = 5B98B746FB6640AAC6C6A79C /* SmartTravelTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		6F409BD593CAED0389847665 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					36D1EC8351755871E22D02DA = {
+						TestTargetID = CE74D078F9642727788ACF0F;
+					};
+					CE74D078F9642727788ACF0F = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 96D0CC56862FF03740B814C2 /* Build configuration list for PBXProject "SmartTravel" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 76ABD7B74136D9B68283497E;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 38A47499CFDA81C1E9B6FDE9 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				CE74D078F9642727788ACF0F /* SmartTravel */,
+				E408BB923893FDAC8DFB9B6C /* SmartTravelTests */,
+				36D1EC8351755871E22D02DA /* SmartTravelUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		F983D6CD754CD1EE6AAA638F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2469535B362E02F1E7DC6FA1 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0CB570959E93118A627C69D8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FD2C31DE4547C74F31206F01 /* SmartTravelUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7AC74CD97D3EA916617DDAF6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B01E742BC04D74EBF1B1146F /* EmissionsCalculatorTests.swift in Sources */,
+				6F7E3EFF4F85F479927ACF34 /* VINValidatorTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F70278282E281101F26E1D54 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				518E8F2484F378E6FB3D9477 /* APIClient.swift in Sources */,
+				5C2C1873C16D77C281E43D36 /* EVEmissionsEstimator.swift in Sources */,
+				12BC1C53CAB11F6BA8D835AE /* EmissionsCalculator.swift in Sources */,
+				7E4BE71BA0985FCF27FF4B73 /* EmissionsSummaryView.swift in Sources */,
+				945C2FE3D5255C8B80AFBDC7 /* FuelEconomyClient.swift in Sources */,
+				07DA953DB82B376FBC4431E1 /* GarageView.swift in Sources */,
+				C62EC1DD7562197F2CFE7F17 /* LocationService.swift in Sources */,
+				89353DAD9B1E908596E605CD /* LogTripView.swift in Sources */,
+				11D252EBD09C88506FCA3706 /* MapKitRoutingService.swift in Sources */,
+				A7A33DCE1736108AB07F772F /* PlaceSearchService.swift in Sources */,
+				1381EA9F8036B8B8454241FB /* RootTabView.swift in Sources */,
+				CCFB4F4DC46E0428BC15CB28 /* RoutePlannerView.swift in Sources */,
+				7049416C15186FCE50121264 /* RoutePlannerViewModel.swift in Sources */,
+				A7894465C65E927FE7A29A62 /* RouteResult.swift in Sources */,
+				18C8D4AEA7C8C668FFE85BF2 /* RoutingService.swift in Sources */,
+				AE8423AFFF28F617345A91F8 /* SavingsView.swift in Sources */,
+				32F7F6906DD7A0EB134124A8 /* SavingsViewModel.swift in Sources */,
+				884B131934BEC10BE1BAC3F5 /* SmartTravelApp.swift in Sources */,
+				3F4A7C45F0BEBBDFF3F401A4 /* TransportMode.swift in Sources */,
+				EA36381CBA0F29C53BD3D006 /* Trip.swift in Sources */,
+				B283CB165AC38ACEAE013E1B /* TripHistoryView.swift in Sources */,
+				CF37ADBDEDE4FA7ACE8DF3D6 /* VINValidator.swift in Sources */,
+				A79C8B2924D85C1204EED4D6 /* VPICClient.swift in Sources */,
+				48A072E04D0F5979F9D485BA /* Vehicle.swift in Sources */,
+				DF9B59A61384B1EACFB43982 /* VehicleEmissionsProfile.swift in Sources */,
+				7EA59B676948A8330EB0722A /* VehicleSelectionView.swift in Sources */,
+				6E67E7A3F4BC28EB0E6D76B4 /* VehicleViewModel.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		26B9ACA31273691C7C3E3915 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CE74D078F9642727788ACF0F /* SmartTravel */;
+			targetProxy = 077BFE484C79076827D330F4 /* PBXContainerItemProxy */;
+		};
+		8A9E997E07036F3B9842ED6E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CE74D078F9642727788ACF0F /* SmartTravel */;
+			targetProxy = 4EBD785D8D958B4494E14C06 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0B3027C09EC13BAEB6C307FB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.smarttravel.SmartTravelTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SmartTravel.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SmartTravel";
+			};
+			name = Release;
+		};
+		1241BE75502D3018BCD4BB46 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.smarttravel.SmartTravelTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SmartTravel.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SmartTravel";
+			};
+			name = Debug;
+		};
+		22444CB4111826431D7AE415 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Smart Travel";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Smart Travel uses the camera to scan your vehicle’s VIN barcode from the door jamb or windshield sticker.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Smart Travel uses your location to center the map and plan routes from where you are.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.smarttravel.SmartTravel;
+				PRODUCT_NAME = SmartTravel;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		6DF0E9EC204E353778678D1C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Smart Travel";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Smart Travel uses the camera to scan your vehicle’s VIN barcode from the door jamb or windshield sticker.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Smart Travel uses your location to center the map and plan routes from where you are.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.smarttravel.SmartTravel;
+				PRODUCT_NAME = SmartTravel;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		BA7DF8DA0904778972359193 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		C694EBB3FE994E483F83732A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.smarttravel.SmartTravelUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = SmartTravel;
+			};
+			name = Release;
+		};
+		E7B26C1298F17C451B211339 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		F4C5F6469CAA626BC29BE5E6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.smarttravel.SmartTravelUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = SmartTravel;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		19997C6ECA607548E525F7A4 /* Build configuration list for PBXNativeTarget "SmartTravelUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F4C5F6469CAA626BC29BE5E6 /* Debug */,
+				C694EBB3FE994E483F83732A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		936321CC0394F3250640772D /* Build configuration list for PBXNativeTarget "SmartTravelTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1241BE75502D3018BCD4BB46 /* Debug */,
+				0B3027C09EC13BAEB6C307FB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		96D0CC56862FF03740B814C2 /* Build configuration list for PBXProject "SmartTravel" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E7B26C1298F17C451B211339 /* Debug */,
+				BA7DF8DA0904778972359193 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		CEFA6A7E630D8D6D18FCFE13 /* Build configuration list for PBXNativeTarget "SmartTravel" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6DF0E9EC204E353778678D1C /* Debug */,
+				22444CB4111826431D7AE415 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 6F409BD593CAED0389847665 /* Project object */;
+}

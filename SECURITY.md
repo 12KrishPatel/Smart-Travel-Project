@@ -10,292 +10,67 @@ Please do **not** publicly disclose the vulnerability until it has been addresse
 
 ---
 
-## Security Features
+## Architecture overview
 
-### 1. CORS (Cross-Origin Resource Sharing) Protection
+Smart Travel is an **iOS-only** client. Routing and maps use **Apple MapKit** on-device. Vehicle emissions use **FuelEconomy.gov** and VIN decode uses **NHTSA vPIC** — both public US government APIs with **no API keys**.
 
-**Implementation**: `backend/main.py` lines 12-23
-
-The backend enforces strict CORS policies to prevent unauthorized domains from accessing the API.
-
-- **Configuration**: Set via `ALLOWED_ORIGINS` environment variable
-- **Default**: `http://localhost:5173` (development)
-- **Production**: Must be updated to your actual frontend domain(s)
-
-```env
-# Single origin
-ALLOWED_ORIGINS=https://yourdomain.com
-
-# Multiple origins (comma-separated)
-ALLOWED_ORIGINS=https://yourdomain.com,https://www.yourdomain.com
-```
-
-**Why this matters**: Without CORS protection, any website could make requests to your backend and potentially abuse your Google Maps API quota.
+Trip and vehicle data are stored in **SwiftData on-device**. They are **not** synced to iCloud or the FastAPI scaffold in this build.
 
 ---
 
-### 2. API Key Protection
+## iOS client
 
-**Implementation**: `backend/main.py` lines 50-52
+### App Transport Security (ATS)
 
-The Google Maps API key used for route calculations is stored server-side and never exposed to clients.
+- FuelEconomy.gov and vPIC are reached over HTTPS.
+- Do not disable ATS globally. Narrow localhost exceptions only if you later call a local backend for development.
 
-**Security measures**:
-- API key is loaded from environment variables only
-- No endpoint exposes the backend API key
-- All Directions API calls are proxied through the backend
+### Location & camera
 
-**Frontend API Key**: The frontend does use a Google Maps API key for Places Autocomplete. This is necessary because autocomplete must run client-side. To secure this:
-1. Use a **separate API key** for frontend (different from backend)
-2. Configure **HTTP referrer restrictions** in Google Cloud Console
-3. Limit to **Places API only**
+- **When In Use** location for map centering (`NSLocationWhenInUseUsageDescription`).
+- **Camera** only for optional VIN barcode scan (`NSCameraUsageDescription`). Scanned VINs are validated on-device, then sent to NHTSA vPIC over HTTPS; they are not uploaded to our backend.
 
----
+### Secrets
 
-### 3. Input Validation
+- No Google Maps keys are required.
+- Do not hardcode tokens. Future backend credentials belong in a gitignored `Secrets.xcconfig` or Keychain.
 
-**Backend Implementation**: `backend/main.py` lines 25-37
+### Input validation
 
-All user inputs are validated using Pydantic models with custom validators:
+- VIN: 17 characters, no I/O/Q, ISO 3779 check digit before any network call.
+- Origin/destination and trip distance validated before routing / logging.
+- FuelEconomy menu responses decoded defensively (array vs single `menuItem`, `null` options).
 
-**Validated fields**:
-- `origin` and `destination`: Non-empty, max 500 characters
-- `mode`: Restricted to valid values only (`"driving"`, `"walking"`, `"bicycling"`, `"transit"`)
+### Local data
 
-**Frontend Implementation**:
-- `MapPage.jsx` lines 179-193: Validates locations before API calls
-- `SavingsPage.jsx` lines 27-43: Validates distance input
-
-**Protection against**:
-- Empty/null inputs
-- Excessively long strings (DoS attacks)
-- Invalid transportation modes
-- SQL injection (not applicable, but good practice)
-- XSS attacks through input sanitization
+- SwiftData store is device-local. Deleting the app removes garage and trip history.
+- Account/cloud sync is **not** enabled; treat that as a deliberate future decision point (backend scaffold exists but is unused).
 
 ---
 
-### 4. Error Handling
+## Third-party APIs
 
-**Implementation**: `backend/main.py` lines 62-120
+| API | Auth | Data |
+|-----|------|------|
+| FuelEconomy.gov | None | US EPA/DOE vehicle CO₂ / MPG |
+| NHTSA vPIC | None | VIN → year/make/model (US) |
+| MapKit | Apple platform | Directions / search / map |
 
-Comprehensive error handling prevents:
-- **Information leakage**: Error messages are user-friendly without exposing system details
-- **Crashes**: All API calls are wrapped in try-catch blocks
-- **Hanging requests**: 10-second timeout on Google Maps API calls
-
-**Error types handled**:
-- Request timeouts
-- Network errors
-- Invalid API responses
-- Missing data in API responses
-- Google Maps API errors (with specific messages for each status)
-
-**Frontend error handling**: `MapPage.jsx` lines 216-236
-- Distinguishes between backend errors, network errors, and timeouts
-- Provides helpful error messages to users
-- 15-second timeout on frontend requests
+Non-US VINs or vehicles missing from FuelEconomy.gov must fall back to manual entry — do not surface opaque decode errors.
 
 ---
 
-### 5. Request Timeouts
+## Backend scaffold (future)
 
-**Backend**: 10-second timeout on Google Maps API requests
-**Frontend**: 15-second timeout on backend API requests
+When implementing users/route sync: HTTPS only, authentication, rate limits, and least-privilege tokens. CORS is irrelevant for the native client.
 
-Prevents:
-- Resource exhaustion from hanging connections
-- Denial of service attacks
-- Poor user experience from indefinite loading
+Until then, keep scaffold endpoints off the public internet or bind locally.
 
 ---
 
-### 6. Environment Variable Management
+## Production checklist
 
-**Implementation**:
-- Backend: `.env` file with `GOOGLE_MAPS_API_KEY` and `ALLOWED_ORIGINS`
-- Frontend: `.env` file with `VITE_GOOGLE_MAPS_API_KEY` and `VITE_API_URL`
-- Both have `.env.example` templates
-
-**Security checklist**:
-- ✅ `.env` files are in `.gitignore`
-- ✅ `.env.example` templates provided (without actual secrets)
-- ✅ All API keys loaded from environment variables
-- ✅ No hardcoded secrets in source code
-
----
-
-## Google Cloud Console Configuration
-
-### Backend API Key Setup
-
-1. **Create a separate API key** for backend use (server-side)
-2. **Set Application Restrictions**:
-   - Select "IP addresses"
-   - Add your server's IP address(es)
-   - For localhost testing: `127.0.0.1/32`
-   - For production: Your server's public IP
-
-3. **Set API Restrictions**:
-   - Select "Restrict key"
-   - Enable only:
-     - ✅ Directions API
-     - ✅ Geocoding API (optional)
-
-4. **Set Quotas** (recommended):
-   - Go to "Quotas & System Limits"
-   - Set daily request limits to prevent unexpected charges
-   - Example: 1,000 requests/day for development
-
-### Frontend API Key Setup
-
-1. **Create a separate API key** for frontend use (client-side)
-2. **Set Application Restrictions**:
-   - Select "HTTP referrers (web sites)"
-   - Add your domain(s):
-     - Development: `localhost:5173/*`, `127.0.0.1:5173/*`
-     - Production: `yourdomain.com/*`, `*.yourdomain.com/*`
-
-3. **Set API Restrictions**:
-   - Select "Restrict key"
-   - Enable only:
-     - ✅ Places API
-     - ✅ Maps JavaScript API
-
-**Why two keys?** Separate keys allow you to:
-- Apply different restrictions (IP vs HTTP referrer)
-- Monitor usage separately
-- Revoke one key without affecting the other
-- Apply different quotas
-
----
-
-## Known Security Limitations
-
-### 1. Frontend API Key Exposure
-
-**Issue**: The frontend API key is embedded in the JavaScript bundle and visible to users.
-
-**Mitigation**:
-- ✅ Restrict key to specific HTTP referrers in Google Cloud Console
-- ✅ Limit key to Places API only (no Directions API access)
-- ✅ Set daily quotas to limit abuse
-- ✅ Monitor usage regularly
-
-**Why this is acceptable**: Places Autocomplete requires client-side execution. The key is restricted to your domain and specific APIs, minimizing risk.
-
-### 2. Rate Limiting
-
-**Current state**: No rate limiting implemented
-
-**Risk**: Malicious users could make many requests to exhaust API quotas
-
-**Planned mitigation**:
-- Implement rate limiting middleware in FastAPI
-- Limit requests per IP address (e.g., 100 requests/hour)
-- Consider implementing API authentication for production
-
-### 3. Authentication
-
-**Current state**: No user authentication
-
-**Risk**: Anyone with access to the frontend can use the service
-
-**For consideration**:
-- If this is a public demo/portfolio project: acceptable
-- If deploying for production use: consider adding authentication
-
----
-
-## Production Deployment Checklist
-
-Before deploying to production, ensure:
-
-### Backend
-- [ ] `ALLOWED_ORIGINS` set to production frontend URL(s)
-- [ ] Backend API key restricted by IP address in Google Cloud Console
-- [ ] Backend API key limited to Directions API only
-- [ ] HTTPS enabled (required for production)
-- [ ] Remove debug/console.log statements
-- [ ] Set up error monitoring (e.g., Sentry)
-- [ ] Configure daily API quotas
-- [ ] Review and test all error scenarios
-
-### Frontend
-- [ ] `VITE_API_URL` set to production backend URL
-- [ ] Frontend API key restricted by HTTP referrer in Google Cloud Console
-- [ ] Frontend API key limited to Places API only
-- [ ] HTTPS enabled (required for Google Maps API)
-- [ ] Remove debug/console.log statements
-- [ ] Test on multiple browsers
-- [ ] Configure Content Security Policy headers
-
-### Infrastructure
-- [ ] Enable HTTPS/TLS for all traffic
-- [ ] Configure firewall rules
-- [ ] Set up automated backups (if using database in future)
-- [ ] Configure monitoring and alerting
-- [ ] Test disaster recovery procedures
-
----
-
-## Security Best Practices
-
-1. **Never commit secrets to version control**
-   - Always use `.env` files
-   - Double-check before committing
-
-2. **Rotate API keys regularly**
-   - Recommended: Every 90 days
-   - Immediately if compromised
-
-3. **Monitor API usage**
-   - Check Google Cloud Console weekly
-   - Set up billing alerts
-   - Investigate unusual spikes
-
-4. **Keep dependencies updated**
-   - Run `npm audit` and `pip list --outdated` regularly
-   - Update packages with known vulnerabilities
-   - Test thoroughly after updates
-
-5. **Use HTTPS everywhere**
-   - Required for Google Maps API in production
-   - Protects API keys in transit
-   - Use Let's Encrypt for free SSL certificates
-
-6. **Log security events**
-   - Failed validation attempts
-   - Rate limit violations
-   - Unusual error patterns
-
----
-
-## Compliance Notes
-
-- **GDPR**: This application does not collect or store personal data
-- **API Terms of Service**: Ensure usage complies with [Google Maps Platform Terms of Service](https://cloud.google.com/maps-platform/terms)
-- **Geolocation**: User location is requested but not stored or transmitted to backend
-
----
-
-## Security Updates
-
-This document was last updated: **December 2, 2025**
-
-Major security improvements implemented:
-- ✅ CORS restriction
-- ✅ API key protection (server-side)
-- ✅ Input validation
-- ✅ Comprehensive error handling
-- ✅ Request timeouts
-- ✅ Environment variable management
-
----
-
-## Contact
-
-For security concerns, contact:
-- **Author**: Krish Patel
-- **LinkedIn**: [linkedin.com/in/12krishpatel](https://linkedin.com/in/12krishpatel)
-- **GitHub Issues**: Use the `security` label
+- [ ] Accurate location and camera usage strings
+- [ ] No secrets in git
+- [ ] Privacy Nutrition Labels match collection (location for map; optional VIN to NHTSA; no trip upload today)
+- [ ] When backend launches: auth, HTTPS, no debug ATS exceptions

@@ -18,9 +18,18 @@ final class MapKitRoutingService: RoutingService, @unchecked Sendable {
         let originItem = try await mapItem(for: originText)
         let destinationItem = try await mapItem(for: destinationText)
 
+        return try await calculateRoute(origin: originItem, destination: destinationItem, mode: mode)
+    }
+
+    /// Routes between two already-resolved map items, bypassing free-text geocoding entirely.
+    func calculateRoute(
+        origin: MKMapItem,
+        destination: MKMapItem,
+        mode: TransportMode
+    ) async throws -> RouteResult {
         let request = MKDirections.Request()
-        request.source = originItem
-        request.destination = destinationItem
+        request.source = origin
+        request.destination = destination
         request.transportType = mode.mapKitTransportType
         request.requestsAlternateRoutes = false
 
@@ -36,15 +45,13 @@ final class MapKitRoutingService: RoutingService, @unchecked Sendable {
             throw RoutingError.noRouteFound
         }
 
-        let coordinates = route.polyline.coordinates
-
         return RouteResult(
-            origin: originItem.name ?? originText,
-            destination: destinationItem.name ?? destinationText,
+            origin: origin.name ?? "Current Location",
+            destination: destination.name ?? "Destination",
             mode: mode,
             distanceMeters: route.distance,
             expectedTravelTime: route.expectedTravelTime,
-            coordinates: coordinates
+            coordinates: route.polyline.coordinates
         )
     }
 

@@ -9,6 +9,16 @@ protocol RoutingService: Sendable {
         destination: String,
         mode: TransportMode
     ) async throws -> RouteResult
+
+    /// Routes between two already-resolved map items. Preferred whenever both endpoints came from
+    /// a search completion (via `PlaceSearchService.resolve(_:)`) — it skips the free-text
+    /// `MKLocalSearch` re-geocoding step that can otherwise land on the wrong nearby place for
+    /// category-style completions (e.g. "Coffee", "Search Nearby").
+    func calculateRoute(
+        origin: MKMapItem,
+        destination: MKMapItem,
+        mode: TransportMode
+    ) async throws -> RouteResult
 }
 
 enum RoutingError: LocalizedError, Equatable {

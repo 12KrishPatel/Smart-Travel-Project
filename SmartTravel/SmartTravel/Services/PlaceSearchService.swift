@@ -29,6 +29,19 @@ final class PlaceSearchService: NSObject, ObservableObject {
         completions = []
         completer.queryFragment = ""
     }
+
+    /// Resolves a completion to concrete map items via MapKit's own `MKLocalSearch(completion:)`,
+    /// instead of re-encoding `title`/`subtitle` into a free-text query. For a specific address or
+    /// point of interest this returns exactly one item. For a category-style completion (e.g.
+    /// "Coffee", "Search Nearby") it returns the actual nearby matches, so callers can offer a
+    /// drill-down instead of guessing — this is what fixes the old "picks the wrong nearby place"
+    /// behavior.
+    func resolve(_ completion: MKLocalSearchCompletion) async throws -> [MKMapItem] {
+        let request = MKLocalSearch.Request(completion: completion)
+        let search = MKLocalSearch(request: request)
+        let response = try await search.start()
+        return response.mapItems
+    }
 }
 
 extension PlaceSearchService: MKLocalSearchCompleterDelegate {

@@ -8,11 +8,20 @@ struct TripHistoryView: View {
 
     @State private var modeFilter: TransportMode?
     @State private var vehicleFilterID: PersistentIdentifier?
+    @State private var filterToUnassigned: Bool
     @State private var showingLog = false
+
+    /// `filterToUnassigned` backs the Garage tab's "Unassigned Trips" card — trips with no
+    /// assigned vehicle (walking, transit, driving without a car on file).
+    init(initialVehicleFilter: Vehicle? = nil, filterToUnassigned: Bool = false) {
+        _vehicleFilterID = State(initialValue: initialVehicleFilter?.persistentModelID)
+        _filterToUnassigned = State(initialValue: filterToUnassigned)
+    }
 
     private var filtered: [Trip] {
         trips.filter { trip in
             if let modeFilter, trip.mode != modeFilter { return false }
+            if filterToUnassigned { return trip.vehicle == nil }
             if let vehicleFilterID {
                 guard let vehicle = trip.vehicle else { return false }
                 return vehicle.persistentModelID == vehicleFilterID
@@ -35,13 +44,26 @@ struct TripHistoryView: View {
                     List {
                         ForEach(filtered) { trip in
                             TripRow(trip: trip)
+                                .swipeActions(edge: .trailing) {
+                                    Button(role: .destructive) {
+                                        delete(trip)
+                                    } label: {
+                                        Label("Delete", systemImage: "trash")
+                                    }
+                                    .accessibilityIdentifier("deleteTripSwipeButton")
+                                }
                         }
                         .onDelete(perform: delete)
                     }
                 }
             }
-            .navigationTitle("Trips")
+            .navigationTitle(navigationTitle)
             .toolbar {
+                ToolbarItem(placement: .navigationBarLeading) {
+                    if !filtered.isEmpty {
+                        EditButton()
+                    }
+                }
                 ToolbarItem(placement: .primaryAction) {
                     Button {
                         showingLog = true
@@ -73,7 +95,7 @@ struct TripHistoryView: View {
             .pickerStyle(.segmented)
             .padding(.horizontal)
 
-            if !vehicles.isEmpty {
+            if !vehicles.isEmpty && !filterToUnassigned {
                 Picker("Vehicle", selection: Binding(
                     get: { vehicleFilterID.map { "\($0.hashValue)" } ?? "all" },
                     set: { raw in
@@ -95,11 +117,23 @@ struct TripHistoryView: View {
         .padding(.vertical, 8)
     }
 
+    private var navigationTitle: String {
+        if filterToUnassigned { return "Unassigned Trips" }
+        if let vehicleFilterID, let vehicle = vehicles.first(where: { $0.persistentModelID == vehicleFilterID }) {
+            return vehicle.displayName
+        }
+        return "Trips"
+    }
+
+    private func delete(_ trip: Trip) {
+        modelContext.delete(trip)
+        try? modelContext.save()
+    }
+
     private func delete(at offsets: IndexSet) {
         for index in offsets {
-            modelContext.delete(filtered[index])
+            delete(filtered[index])
         }
-        try? modelContext.save()
     }
 }
 

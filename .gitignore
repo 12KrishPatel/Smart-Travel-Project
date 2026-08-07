@@ -50,15 +50,3 @@ Icon?
 .idea/
 *.swp
 *~
-
-# Python backend
-backend/__pycache__/
-backend/*.py[cod]
-backend/.venv/
-backend/venv/
-backend/*.egg-info/
-
-# Legacy web frontend (until removed)
-frontend/node_modules/
-frontend/dist/
-frontend/.env

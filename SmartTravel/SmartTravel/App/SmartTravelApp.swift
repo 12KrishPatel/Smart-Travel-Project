@@ -7,7 +7,7 @@ struct SmartTravelApp: App {
 
     /// Local-only SwiftData store. Account/cloud sync is intentionally not wired yet.
     private let modelContainer: ModelContainer = {
-        let schema = Schema([Vehicle.self, Trip.self])
+        let schema = Schema([Vehicle.self, Trip.self, Milestone.self])
         let config = ModelConfiguration(isStoredInMemoryOnly: false)
         do {
             return try ModelContainer(for: schema, configurations: [config])

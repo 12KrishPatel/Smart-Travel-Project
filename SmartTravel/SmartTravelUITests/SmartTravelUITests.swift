@@ -5,25 +5,52 @@ final class SmartTravelUITests: XCTestCase {
         continueAfterFailure = false
     }
 
-    func testRoutePlannerHappyPathUIElementsExist() throws {
+    func testTabBarShowsMapEmissionsGarage() throws {
         let app = XCUIApplication()
         app.launch()
 
-        XCTAssertTrue(app.textFields["originField"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.textFields["destinationField"].exists)
-        XCTAssertTrue(app.buttons["calculateRouteButton"].exists)
+        XCTAssertTrue(app.tabBars.buttons["Map"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.tabBars.buttons["Emissions"].exists)
+        XCTAssertTrue(app.tabBars.buttons["Garage"].exists)
 
-        app.textFields["originField"].tap()
-        app.textFields["originField"].typeText("Madison WI")
+        XCTAssertTrue(app.buttons["mapSearchBar"].exists)
+        XCTAssertTrue(app.buttons["mapAvatarButton"].exists)
+        XCTAssertTrue(app.buttons["recenterButton"].exists)
+    }
 
-        app.textFields["destinationField"].tap()
-        app.textFields["destinationField"].typeText("Milwaukee WI")
+    func testSearchSheetOpensAndAcceptsQuery() throws {
+        let app = XCUIApplication()
+        app.launch()
 
-        XCTAssertTrue(app.buttons["calculateRouteButton"].isEnabled)
-        // Calculating a real MapKit route can be flaky in CI/simulator without network;
-        // assert the primary controls are present for the happy-path shell.
-        app.tabBars.buttons["Savings"].tap()
-        XCTAssertTrue(app.textFields["distanceField"].waitForExistence(timeout: 3))
-        XCTAssertTrue(app.buttons["calculateSavingsButton"].exists)
+        app.buttons["mapSearchBar"].tap()
+        let field = app.textFields["mapDestinationField"]
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.tap()
+        field.typeText("Madison WI")
+
+        // Resolving a real MapKit completion/route can be flaky in CI/simulator without network;
+        // this test only asserts the search sheet is reachable and accepts input, matching the
+        // "happy path shell" spirit of the old route-planner test.
+        app.buttons["Cancel"].tap()
+    }
+
+    func testEmissionsTabShowsRangePickerAndHero() throws {
+        let app = XCUIApplication()
+        app.launch()
+
+        app.tabBars.buttons["Emissions"].tap()
+        XCTAssertTrue(app.navigationBars["Emissions"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Month"].exists)
+        XCTAssertTrue(app.buttons["Year"].exists)
+        XCTAssertTrue(app.buttons["All"].exists)
+    }
+
+    func testGarageTabShowsAddVehicleAffordance() throws {
+        let app = XCUIApplication()
+        app.launch()
+
+        app.tabBars.buttons["Garage"].tap()
+        XCTAssertTrue(app.navigationBars["Garage"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["addVehicleButton"].exists)
     }
 }

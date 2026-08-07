@@ -7,6 +7,13 @@ struct GarageView: View {
     @Query private var trips: [Trip]
     @Environment(\.modelContext) private var modelContext
     @State private var showingAdd = false
+    @State private var vehiclePendingDelete: Vehicle?
+    @State private var deletionNotice: DeletionNotice?
+
+    private struct DeletionNotice: Equatable {
+        let vehicleName: String
+        let tripCount: Int
+    }
 
     private var unassignedTrips: [Trip] {
         trips.filter { $0.vehicle == nil }
@@ -18,45 +25,63 @@ struct GarageView: View {
 
     var body: some View {
         NavigationStack {
-            Group {
-                if vehicles.isEmpty && unassignedTrips.isEmpty {
-                    ContentUnavailableView(
-                        "No vehicles yet",
-                        systemImage: "car",
-                        description: Text("Add a US-market car to use EPA-specific CO₂ rates. Until then, driving uses a flat average.")
-                    )
-                } else {
-                    List {
-                        ForEach(vehicles) { vehicle in
-                            VehicleCardView(
-                                vehicle: vehicle,
-                                trips: trips(for: vehicle),
-                                isActive: vehicle.isActive,
-                                onActivate: { setActive(vehicle) }
-                            )
-                            .listRowSeparator(.hidden)
-                            .listRowBackground(Color.clear)
-                            .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
-                        }
-                        .onDelete(perform: delete)
-
-                        if !unassignedTrips.isEmpty {
-                            NoVehicleCardView(trips: unassignedTrips)
+            VStack(spacing: 0) {
+                if let deletionNotice {
+                    deletionBanner(for: deletionNotice)
+                }
+                Group {
+                    if vehicles.isEmpty && unassignedTrips.isEmpty {
+                        ContentUnavailableView(
+                            "No vehicles yet",
+                            systemImage: "car",
+                            description: Text("Add a US-market car to use EPA-specific CO₂ rates. Until then, driving uses a flat average.")
+                        )
+                    } else {
+                        List {
+                            ForEach(vehicles) { vehicle in
+                                VehicleCardView(
+                                    vehicle: vehicle,
+                                    trips: trips(for: vehicle),
+                                    isActive: vehicle.isActive,
+                                    onToggleActive: { toggleActive(vehicle) },
+                                    onDelete: { vehiclePendingDelete = vehicle }
+                                )
                                 .listRowSeparator(.hidden)
                                 .listRowBackground(Color.clear)
                                 .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
-                        }
+                                .swipeActions(edge: .trailing) {
+                                    Button(role: .destructive) {
+                                        vehiclePendingDelete = vehicle
+                                    } label: {
+                                        Label("Delete", systemImage: "trash")
+                                    }
+                                }
+                            }
+                            .onDelete(perform: delete)
 
-                        addVehicleTile
-                            .listRowSeparator(.hidden)
-                            .listRowBackground(Color.clear)
-                            .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 16, trailing: 16))
+                            if !unassignedTrips.isEmpty {
+                                UnassignedTripsCardView(trips: unassignedTrips)
+                                    .listRowSeparator(.hidden)
+                                    .listRowBackground(Color.clear)
+                                    .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
+                            }
+
+                            addVehicleTile
+                                .listRowSeparator(.hidden)
+                                .listRowBackground(Color.clear)
+                                .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 16, trailing: 16))
+                        }
+                        .listStyle(.plain)
                     }
-                    .listStyle(.plain)
                 }
             }
             .navigationTitle("Garage")
             .toolbar {
+                ToolbarItem(placement: .navigationBarLeading) {
+                    if !vehicles.isEmpty {
+                        EditButton()
+                    }
+                }
                 ToolbarItem(placement: .primaryAction) {
                     Button {
                         showingAdd = true
@@ -71,7 +96,49 @@ struct GarageView: View {
                     VehicleSelectionView()
                 }
             }
+            .confirmationDialog(
+                "Delete Vehicle?",
+                isPresented: Binding(
+                    get: { vehiclePendingDelete != nil },
+                    set: { if !$0 { vehiclePendingDelete = nil } }
+                ),
+                presenting: vehiclePendingDelete
+            ) { vehicle in
+                Button("Delete \(vehicle.displayName)", role: .destructive) {
+                    performDelete(vehicle)
+                }
+                Button("Cancel", role: .cancel) { vehiclePendingDelete = nil }
+            } message: { _ in
+                Text("Trips logged with this vehicle will stay in your history, moved to Unassigned Trips.")
+            }
         }
+    }
+
+    private func deletionBanner(for notice: DeletionNotice) -> some View {
+        HStack(spacing: 12) {
+            Image(systemName: "arrow.turn.down.right")
+                .foregroundStyle(Color.accentColor)
+            Text("Moved \(notice.tripCount) trip\(notice.tripCount == 1 ? "" : "s") from \(notice.vehicleName) to Unassigned Trips")
+                .font(.caption)
+            Spacer()
+            NavigationLink("View") {
+                TripHistoryView(filterToUnassigned: true)
+            }
+            .font(.caption.weight(.semibold))
+            Button {
+                withAnimation { deletionNotice = nil }
+            } label: {
+                Image(systemName: "xmark.circle.fill")
+                    .foregroundStyle(.secondary)
+            }
+            .accessibilityLabel("Dismiss")
+        }
+        .padding(12)
+        .background(Color.accentColor.opacity(0.12))
+        .clipShape(RoundedRectangle(cornerRadius: 12))
+        .padding(.horizontal)
+        .padding(.top, 8)
+        .transition(.move(edge: .top).combined(with: .opacity))
     }
 
     private var addVehicleTile: some View {
@@ -96,17 +163,31 @@ struct GarageView: View {
         .accessibilityIdentifier("addVehicleTile")
     }
 
-    private func setActive(_ vehicle: Vehicle) {
-        for item in vehicles { item.isActive = false }
-        vehicle.isActive = true
+    private func toggleActive(_ vehicle: Vehicle) {
+        if vehicle.isActive {
+            vehicle.isActive = false
+        } else {
+            for item in vehicles { item.isActive = false }
+            vehicle.isActive = true
+        }
         try? modelContext.save()
+    }
+
+    private func performDelete(_ vehicle: Vehicle) {
+        let name = vehicle.displayName
+        let count = trips(for: vehicle).count
+        modelContext.delete(vehicle)
+        try? modelContext.save()
+        if count > 0 {
+            withAnimation { deletionNotice = DeletionNotice(vehicleName: name, tripCount: count) }
+        }
+        vehiclePendingDelete = nil
     }
 
     private func delete(at offsets: IndexSet) {
         for index in offsets {
-            modelContext.delete(vehicles[index])
+            vehiclePendingDelete = vehicles[index]
         }
-        try? modelContext.save()
     }
 }
 
@@ -116,7 +197,8 @@ private struct VehicleCardView: View {
     let vehicle: Vehicle
     let trips: [Trip]
     let isActive: Bool
-    let onActivate: () -> Void
+    let onToggleActive: () -> Void
+    let onDelete: () -> Void
 
     @State private var expanded = false
 
@@ -166,6 +248,13 @@ private struct VehicleCardView: View {
 
             Spacer(minLength: 8)
 
+            trailingHeaderControls
+        }
+        .padding(16)
+    }
+
+    private var trailingHeaderControls: some View {
+        HStack(spacing: 8) {
             if isActive {
                 Text("ACTIVE")
                     .font(.caption2.weight(.bold))
@@ -174,12 +263,26 @@ private struct VehicleCardView: View {
                     .background(Color.accentColor.opacity(0.15))
                     .foregroundStyle(Color.accentColor)
                     .clipShape(Capsule())
-            } else {
-                Button("Set active", action: onActivate)
-                    .font(.caption.weight(.semibold))
             }
+
+            Menu {
+                Button {
+                    onToggleActive()
+                } label: {
+                    Label(
+                        isActive ? "Remove as Active" : "Set as Active",
+                        systemImage: isActive ? "star.slash" : "star"
+                    )
+                }
+                Button(role: .destructive, action: onDelete) {
+                    Label("Delete Vehicle", systemImage: "trash")
+                }
+            } label: {
+                Image(systemName: "ellipsis.circle")
+                    .foregroundStyle(.secondary)
+            }
+            .accessibilityIdentifier("vehicleCardMenu")
         }
-        .padding(16)
     }
 
     private var badges: some View {
@@ -293,9 +396,9 @@ private struct VehicleCardView: View {
     }
 }
 
-// MARK: - No vehicle card
+// MARK: - Unassigned trips card
 
-private struct NoVehicleCardView: View {
+private struct UnassignedTripsCardView: View {
     let trips: [Trip]
 
     @State private var expanded = false
@@ -332,9 +435,9 @@ private struct NoVehicleCardView: View {
             .frame(width: 44, height: 44)
 
             VStack(alignment: .leading, spacing: 2) {
-                Text("No vehicle")
+                Text("Unassigned Trips")
                     .font(.headline)
-                Text("Walking, transit & unassigned driving")
+                Text("Walking, transit & trips without a car")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -396,7 +499,7 @@ private struct NoVehicleCardView: View {
 
             if !trips.isEmpty {
                 NavigationLink {
-                    TripHistoryView(filterToNoVehicle: true)
+                    TripHistoryView(filterToUnassigned: true)
                 } label: {
                     HStack {
                         Text("See all \(trips.count) trips")

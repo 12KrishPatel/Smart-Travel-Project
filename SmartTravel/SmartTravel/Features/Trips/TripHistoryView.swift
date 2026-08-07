@@ -8,11 +8,20 @@ struct TripHistoryView: View {
 
     @State private var modeFilter: TransportMode?
     @State private var vehicleFilterID: PersistentIdentifier?
+    @State private var filterToNoVehicle: Bool
     @State private var showingLog = false
+
+    /// `filterToNoVehicle` backs the Garage tab's "No vehicle" card — trips with no assigned
+    /// vehicle (walking, transit, driving without a car on file).
+    init(initialVehicleFilter: Vehicle? = nil, filterToNoVehicle: Bool = false) {
+        _vehicleFilterID = State(initialValue: initialVehicleFilter?.persistentModelID)
+        _filterToNoVehicle = State(initialValue: filterToNoVehicle)
+    }
 
     private var filtered: [Trip] {
         trips.filter { trip in
             if let modeFilter, trip.mode != modeFilter { return false }
+            if filterToNoVehicle { return trip.vehicle == nil }
             if let vehicleFilterID {
                 guard let vehicle = trip.vehicle else { return false }
                 return vehicle.persistentModelID == vehicleFilterID
@@ -40,7 +49,7 @@ struct TripHistoryView: View {
                     }
                 }
             }
-            .navigationTitle("Trips")
+            .navigationTitle(navigationTitle)
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
                     Button {
@@ -73,7 +82,7 @@ struct TripHistoryView: View {
             .pickerStyle(.segmented)
             .padding(.horizontal)
 
-            if !vehicles.isEmpty {
+            if !vehicles.isEmpty && !filterToNoVehicle {
                 Picker("Vehicle", selection: Binding(
                     get: { vehicleFilterID.map { "\($0.hashValue)" } ?? "all" },
                     set: { raw in
@@ -93,6 +102,14 @@ struct TripHistoryView: View {
             }
         }
         .padding(.vertical, 8)
+    }
+
+    private var navigationTitle: String {
+        if filterToNoVehicle { return "No Vehicle" }
+        if let vehicleFilterID, let vehicle = vehicles.first(where: { $0.persistentModelID == vehicleFilterID }) {
+            return vehicle.displayName
+        }
+        return "Trips"
     }
 
     private func delete(at offsets: IndexSet) {

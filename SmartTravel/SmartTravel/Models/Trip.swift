@@ -40,6 +40,9 @@ final class Trip {
     var emissionsKindRaw: String
     var sourceRaw: String
     var vehicle: Vehicle?
+    /// Human-readable place names, populated when logged from the Map tab. Manual entries leave these nil.
+    var originName: String?
+    var destinationName: String?
 
     init(
         date: Date = .now,
@@ -48,7 +51,9 @@ final class Trip {
         co2Grams: Double,
         emissionsKind: EmissionsKind,
         source: TripSource,
-        vehicle: Vehicle? = nil
+        vehicle: Vehicle? = nil,
+        originName: String? = nil,
+        destinationName: String? = nil
     ) {
         self.date = date
         self.distanceMeters = distanceMeters
@@ -57,6 +62,8 @@ final class Trip {
         self.emissionsKindRaw = emissionsKind.rawValue
         self.sourceRaw = source.rawValue
         self.vehicle = vehicle
+        self.originName = originName
+        self.destinationName = destinationName
     }
 
     var mode: TransportMode {
@@ -76,4 +83,5 @@ final class Trip {
 
     var distanceKilometers: Double { distanceMeters / 1000.0 }
     var distanceMiles: Double { distanceMeters / UnitConversion.metersPerMile }
+    var co2Kilograms: Double { co2Grams / 1000.0 }
 }

@@ -13,31 +13,36 @@
 		1381EA9F8036B8B8454241FB /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 083DC7B1653810BDEF927486 /* RootTabView.swift */; };
 		18C8D4AEA7C8C668FFE85BF2 /* RoutingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5B1E8428F6443C538AEEAD3 /* RoutingService.swift */; };
 		2469535B362E02F1E7DC6FA1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9739E534F86DB01150B460D3 /* Assets.xcassets */; };
-		32F7F6906DD7A0EB134124A8 /* SavingsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2FD6CD80D735799EE5D2076 /* SavingsViewModel.swift */; };
+		2E2C65DD474321AED8BD0EC9 /* MapViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 476ED38B9A3A637BC3B85548 /* MapViewModel.swift */; };
 		3F4A7C45F0BEBBDFF3F401A4 /* TransportMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5AB96BECC73B4EBF53BA24A /* TransportMode.swift */; };
 		48A072E04D0F5979F9D485BA /* Vehicle.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8281421A48E6CD58A094AF4 /* Vehicle.swift */; };
 		518E8F2484F378E6FB3D9477 /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01A8A05DE185F2E6E5BEA8F2 /* APIClient.swift */; };
 		5C2C1873C16D77C281E43D36 /* EVEmissionsEstimator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25650D2B118BDCC769188198 /* EVEmissionsEstimator.swift */; };
 		6E67E7A3F4BC28EB0E6D76B4 /* VehicleViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AE7BA22F8A9C678FF45D9E3 /* VehicleViewModel.swift */; };
 		6F7E3EFF4F85F479927ACF34 /* VINValidatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 657086970FBEAAEB08CA31C6 /* VINValidatorTests.swift */; };
-		7049416C15186FCE50121264 /* RoutePlannerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8EF282FDF0429F09467D5A1 /* RoutePlannerViewModel.swift */; };
-		7E4BE71BA0985FCF27FF4B73 /* EmissionsSummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7938CBE0702097E18B1D4301 /* EmissionsSummaryView.swift */; };
 		7EA59B676948A8330EB0722A /* VehicleSelectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9994FA9B50672576BE7C251C /* VehicleSelectionView.swift */; };
 		884B131934BEC10BE1BAC3F5 /* SmartTravelApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0EF37146D30E978D68375F2 /* SmartTravelApp.swift */; };
 		89353DAD9B1E908596E605CD /* LogTripView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A68C22BA1878D2C477397210 /* LogTripView.swift */; };
 		945C2FE3D5255C8B80AFBDC7 /* FuelEconomyClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A32AA79DE32AFDFB43B4F22 /* FuelEconomyClient.swift */; };
+		9A19FFBC6CE95A4FD3D7A08F /* MilestoneDefinitions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 348FD9DE5C08E008ED57130A /* MilestoneDefinitions.swift */; };
+		A0ECCDC560192E55E0F0BEA3 /* EmissionsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B9D99AB8BB0F229961CD53B /* EmissionsViewModel.swift */; };
 		A7894465C65E927FE7A29A62 /* RouteResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1EC6A3A5D06ED1C8E9525C0 /* RouteResult.swift */; };
 		A79C8B2924D85C1204EED4D6 /* VPICClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2537B98B1F9A568A525CC7BC /* VPICClient.swift */; };
 		A7A33DCE1736108AB07F772F /* PlaceSearchService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13E216F16A058E17ED4A82A6 /* PlaceSearchService.swift */; };
-		AE8423AFFF28F617345A91F8 /* SavingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DAAB35D7D1C6302ED7AA5F0 /* SavingsView.swift */; };
 		B01E742BC04D74EBF1B1146F /* EmissionsCalculatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C6EC0F0B08FBB8803E1FCF0 /* EmissionsCalculatorTests.swift */; };
 		B283CB165AC38ACEAE013E1B /* TripHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A678F3379910357673A80776 /* TripHistoryView.swift */; };
+		BA2E6BE1379C35998CD1F519 /* MapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFD849BF1DCD48EEF5917AE1 /* MapView.swift */; };
+		C286AAC424E1A83E49245CB9 /* MapSearchSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADCA8A0F945A9C702F988284 /* MapSearchSheet.swift */; };
 		C62EC1DD7562197F2CFE7F17 /* LocationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5942C8D3FAAB01D1B9C90319 /* LocationService.swift */; };
-		CCFB4F4DC46E0428BC15CB28 /* RoutePlannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FBA7D8F077AF7E2C5CC284C /* RoutePlannerView.swift */; };
+		CB988561DA9A50975CE1D10D /* RelatableUnits.swift in Sources */ = {isa = PBXBuildFile; fileRef = 583C1D084D7AB548CF2CF182 /* RelatableUnits.swift */; };
 		CF37ADBDEDE4FA7ACE8DF3D6 /* VINValidator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 964D2BBDC2782D6EEFAFD197 /* VINValidator.swift */; };
 		DF9B59A61384B1EACFB43982 /* VehicleEmissionsProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 668F4E9F4CE683855977884D /* VehicleEmissionsProfile.swift */; };
+		E621C871C7CC777B80E788A7 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDCD1635950A8D86887EF2BB /* SettingsView.swift */; };
 		EA36381CBA0F29C53BD3D006 /* Trip.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFD4ABED7A1F7D5B0FA80357 /* Trip.swift */; };
+		ECA4011D44F6095ED0CA3B2B /* EmissionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A25379A439B2DE20F7D7913E /* EmissionsView.swift */; };
+		F842F773BBA95521968CE541 /* Milestone.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79A2B2121EC411D43B5CCD9E /* Milestone.swift */; };
 		FD2C31DE4547C74F31206F01 /* SmartTravelUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97D01463AF40199F95865A36 /* SmartTravelUITests.swift */; };
+		FF246FEFE95714C71F76053F /* RouteBottomSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96FA7D480082419ABEF3B2C9 /* RouteBottomSheetView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -65,33 +70,38 @@
 		25650D2B118BDCC769188198 /* EVEmissionsEstimator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EVEmissionsEstimator.swift; sourceTree = "<group>"; };
 		28C3F3DFD0AAF7BF6784D748 /* EmissionsCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmissionsCalculator.swift; sourceTree = "<group>"; };
 		2F316400252BBA902DFE3894 /* GarageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarageView.swift; sourceTree = "<group>"; };
+		348FD9DE5C08E008ED57130A /* MilestoneDefinitions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MilestoneDefinitions.swift; sourceTree = "<group>"; };
+		476ED38B9A3A637BC3B85548 /* MapViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapViewModel.swift; sourceTree = "<group>"; };
+		583C1D084D7AB548CF2CF182 /* RelatableUnits.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RelatableUnits.swift; sourceTree = "<group>"; };
 		5942C8D3FAAB01D1B9C90319 /* LocationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationService.swift; sourceTree = "<group>"; };
 		5A32AA79DE32AFDFB43B4F22 /* FuelEconomyClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FuelEconomyClient.swift; sourceTree = "<group>"; };
 		5AE7BA22F8A9C678FF45D9E3 /* VehicleViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleViewModel.swift; sourceTree = "<group>"; };
 		5B98B746FB6640AAC6C6A79C /* SmartTravelTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = SmartTravelTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5B9D99AB8BB0F229961CD53B /* EmissionsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmissionsViewModel.swift; sourceTree = "<group>"; };
 		657086970FBEAAEB08CA31C6 /* VINValidatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VINValidatorTests.swift; sourceTree = "<group>"; };
 		668F4E9F4CE683855977884D /* VehicleEmissionsProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleEmissionsProfile.swift; sourceTree = "<group>"; };
-		7938CBE0702097E18B1D4301 /* EmissionsSummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmissionsSummaryView.swift; sourceTree = "<group>"; };
-		7DAAB35D7D1C6302ED7AA5F0 /* SavingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavingsView.swift; sourceTree = "<group>"; };
-		7FBA7D8F077AF7E2C5CC284C /* RoutePlannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoutePlannerView.swift; sourceTree = "<group>"; };
+		79A2B2121EC411D43B5CCD9E /* Milestone.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Milestone.swift; sourceTree = "<group>"; };
 		964D2BBDC2782D6EEFAFD197 /* VINValidator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VINValidator.swift; sourceTree = "<group>"; };
+		96FA7D480082419ABEF3B2C9 /* RouteBottomSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouteBottomSheetView.swift; sourceTree = "<group>"; };
 		9739E534F86DB01150B460D3 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		97D01463AF40199F95865A36 /* SmartTravelUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartTravelUITests.swift; sourceTree = "<group>"; };
 		9994FA9B50672576BE7C251C /* VehicleSelectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleSelectionView.swift; sourceTree = "<group>"; };
 		9C6EC0F0B08FBB8803E1FCF0 /* EmissionsCalculatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmissionsCalculatorTests.swift; sourceTree = "<group>"; };
 		9FD35398B7A781A324DA77E6 /* SmartTravelUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = SmartTravelUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A25379A439B2DE20F7D7913E /* EmissionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmissionsView.swift; sourceTree = "<group>"; };
 		A5AB96BECC73B4EBF53BA24A /* TransportMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransportMode.swift; sourceTree = "<group>"; };
 		A5B1E8428F6443C538AEEAD3 /* RoutingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoutingService.swift; sourceTree = "<group>"; };
 		A678F3379910357673A80776 /* TripHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripHistoryView.swift; sourceTree = "<group>"; };
 		A68C22BA1878D2C477397210 /* LogTripView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogTripView.swift; sourceTree = "<group>"; };
-		A8EF282FDF0429F09467D5A1 /* RoutePlannerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoutePlannerViewModel.swift; sourceTree = "<group>"; };
+		ADCA8A0F945A9C702F988284 /* MapSearchSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapSearchSheet.swift; sourceTree = "<group>"; };
 		B0EF37146D30E978D68375F2 /* SmartTravelApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartTravelApp.swift; sourceTree = "<group>"; };
 		B2CDB2B83EFD5E945F3CDFFA /* MapKitRoutingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapKitRoutingService.swift; sourceTree = "<group>"; };
 		B4634F9F7A0B4DA21E519FD1 /* SmartTravel.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SmartTravel.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		BFD4ABED7A1F7D5B0FA80357 /* Trip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Trip.swift; sourceTree = "<group>"; };
 		C1EC6A3A5D06ED1C8E9525C0 /* RouteResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouteResult.swift; sourceTree = "<group>"; };
-		D2FD6CD80D735799EE5D2076 /* SavingsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavingsViewModel.swift; sourceTree = "<group>"; };
+		DFD849BF1DCD48EEF5917AE1 /* MapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapView.swift; sourceTree = "<group>"; };
 		E8281421A48E6CD58A094AF4 /* Vehicle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Vehicle.swift; sourceTree = "<group>"; };
+		FDCD1635950A8D86887EF2BB /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -107,10 +117,19 @@
 			path = SmartTravel;
 			sourceTree = "<group>";
 		};
+		1DCA0C701957CC6733236077 /* Emissions */ = {
+			isa = PBXGroup;
+			children = (
+				A25379A439B2DE20F7D7913E /* EmissionsView.swift */,
+				5B9D99AB8BB0F229961CD53B /* EmissionsViewModel.swift */,
+				348FD9DE5C08E008ED57130A /* MilestoneDefinitions.swift */,
+			);
+			path = Emissions;
+			sourceTree = "<group>";
+		};
 		339E2D676794567EC359F812 /* Trips */ = {
 			isa = PBXGroup;
 			children = (
-				7938CBE0702097E18B1D4301 /* EmissionsSummaryView.swift */,
 				A68C22BA1878D2C477397210 /* LogTripView.swift */,
 				A678F3379910357673A80776 /* TripHistoryView.swift */,
 			);
@@ -149,11 +168,22 @@
 			path = App;
 			sourceTree = "<group>";
 		};
+		4BB3253934D31F3DBCFC5297 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				FDCD1635950A8D86887EF2BB /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
 		60FA852D86FCDC6DBBA74847 /* Features */ = {
 			isa = PBXGroup;
 			children = (
+				1DCA0C701957CC6733236077 /* Emissions */,
+				A4FCE79E58EA9A8B39453CA1 /* Map */,
 				EC077E2365D695B56296C72A /* RoutePlanner */,
 				AE379C9811E8D51CD61A7A75 /* Savings */,
+				4BB3253934D31F3DBCFC5297 /* Settings */,
 				339E2D676794567EC359F812 /* Trips */,
 				FF59D096FC0CC25F290F5037 /* Vehicles */,
 			);
@@ -205,11 +235,20 @@
 			path = Resources;
 			sourceTree = "<group>";
 		};
+		A4FCE79E58EA9A8B39453CA1 /* Map */ = {
+			isa = PBXGroup;
+			children = (
+				ADCA8A0F945A9C702F988284 /* MapSearchSheet.swift */,
+				DFD849BF1DCD48EEF5917AE1 /* MapView.swift */,
+				476ED38B9A3A637BC3B85548 /* MapViewModel.swift */,
+				96FA7D480082419ABEF3B2C9 /* RouteBottomSheetView.swift */,
+			);
+			path = Map;
+			sourceTree = "<group>";
+		};
 		AE379C9811E8D51CD61A7A75 /* Savings */ = {
 			isa = PBXGroup;
 			children = (
-				7DAAB35D7D1C6302ED7AA5F0 /* SavingsView.swift */,
-				D2FD6CD80D735799EE5D2076 /* SavingsViewModel.swift */,
 			);
 			path = Savings;
 			sourceTree = "<group>";
@@ -217,8 +256,6 @@
 		EC077E2365D695B56296C72A /* RoutePlanner */ = {
 			isa = PBXGroup;
 			children = (
-				7FBA7D8F077AF7E2C5CC284C /* RoutePlannerView.swift */,
-				A8EF282FDF0429F09467D5A1 /* RoutePlannerViewModel.swift */,
 			);
 			path = RoutePlanner;
 			sourceTree = "<group>";
@@ -228,6 +265,8 @@
 			children = (
 				28C3F3DFD0AAF7BF6784D748 /* EmissionsCalculator.swift */,
 				25650D2B118BDCC769188198 /* EVEmissionsEstimator.swift */,
+				79A2B2121EC411D43B5CCD9E /* Milestone.swift */,
+				583C1D084D7AB548CF2CF182 /* RelatableUnits.swift */,
 				C1EC6A3A5D06ED1C8E9525C0 /* RouteResult.swift */,
 				A5AB96BECC73B4EBF53BA24A /* TransportMode.swift */,
 				BFD4ABED7A1F7D5B0FA80357 /* Trip.swift */,
@@ -379,20 +418,25 @@
 				518E8F2484F378E6FB3D9477 /* APIClient.swift in Sources */,
 				5C2C1873C16D77C281E43D36 /* EVEmissionsEstimator.swift in Sources */,
 				12BC1C53CAB11F6BA8D835AE /* EmissionsCalculator.swift in Sources */,
-				7E4BE71BA0985FCF27FF4B73 /* EmissionsSummaryView.swift in Sources */,
+				ECA4011D44F6095ED0CA3B2B /* EmissionsView.swift in Sources */,
+				A0ECCDC560192E55E0F0BEA3 /* EmissionsViewModel.swift in Sources */,
 				945C2FE3D5255C8B80AFBDC7 /* FuelEconomyClient.swift in Sources */,
 				07DA953DB82B376FBC4431E1 /* GarageView.swift in Sources */,
 				C62EC1DD7562197F2CFE7F17 /* LocationService.swift in Sources */,
 				89353DAD9B1E908596E605CD /* LogTripView.swift in Sources */,
 				11D252EBD09C88506FCA3706 /* MapKitRoutingService.swift in Sources */,
+				C286AAC424E1A83E49245CB9 /* MapSearchSheet.swift in Sources */,
+				BA2E6BE1379C35998CD1F519 /* MapView.swift in Sources */,
+				2E2C65DD474321AED8BD0EC9 /* MapViewModel.swift in Sources */,
+				F842F773BBA95521968CE541 /* Milestone.swift in Sources */,
+				9A19FFBC6CE95A4FD3D7A08F /* MilestoneDefinitions.swift in Sources */,
 				A7A33DCE1736108AB07F772F /* PlaceSearchService.swift in Sources */,
+				CB988561DA9A50975CE1D10D /* RelatableUnits.swift in Sources */,
 				1381EA9F8036B8B8454241FB /* RootTabView.swift in Sources */,
-				CCFB4F4DC46E0428BC15CB28 /* RoutePlannerView.swift in Sources */,
-				7049416C15186FCE50121264 /* RoutePlannerViewModel.swift in Sources */,
+				FF246FEFE95714C71F76053F /* RouteBottomSheetView.swift in Sources */,
 				A7894465C65E927FE7A29A62 /* RouteResult.swift in Sources */,
 				18C8D4AEA7C8C668FFE85BF2 /* RoutingService.swift in Sources */,
-				AE8423AFFF28F617345A91F8 /* SavingsView.swift in Sources */,
-				32F7F6906DD7A0EB134124A8 /* SavingsViewModel.swift in Sources */,
+				E621C871C7CC777B80E788A7 /* SettingsView.swift in Sources */,
 				884B131934BEC10BE1BAC3F5 /* SmartTravelApp.swift in Sources */,
 				3F4A7C45F0BEBBDFF3F401A4 /* TransportMode.swift in Sources */,
 				EA36381CBA0F29C53BD3D006 /* Trip.swift in Sources */,

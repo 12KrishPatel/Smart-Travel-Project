@@ -16,15 +16,21 @@ struct LogTripView: View {
 
     var initialDistanceMeters: Double?
     var initialMode: TransportMode
+    var originName: String?
+    var destinationName: String?
     var source: TripSource
 
     init(
         initialDistanceMeters: Double? = nil,
         initialMode: TransportMode = .driving,
+        originName: String? = nil,
+        destinationName: String? = nil,
         source: TripSource = .manual
     ) {
         self.initialDistanceMeters = initialDistanceMeters
         self.initialMode = initialMode
+        self.originName = originName
+        self.destinationName = destinationName
         self.source = source
         _mode = State(initialValue: initialMode)
         if let meters = initialDistanceMeters {
@@ -152,7 +158,9 @@ struct LogTripView: View {
             co2Grams: result.grams,
             emissionsKind: result.kind,
             source: source,
-            vehicle: vehicle
+            vehicle: vehicle,
+            originName: source == .routePlanner ? originName : nil,
+            destinationName: source == .routePlanner ? destinationName : nil
         )
         modelContext.insert(trip)
         do {
